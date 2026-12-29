@@ -17,7 +17,7 @@ public class Proteccion : Interfaz_PowerUp
         if (efecto == true)
         {
             efecto = false;
-            RP.Set_Enum(Repartir_power.NULLENUM);
+            RP.Set_Enum(Repartir_power.Power_Up.NINGUNO);
         }
     }
 
@@ -43,5 +43,10 @@ public class Proteccion : Interfaz_PowerUp
                 descripcion = "Evite perder um objeto ao colidir, ele só pode ser usado uma vez.";
                 break;
         }
+    }
+
+    public override void ReiniciarClase()
+    {
+        efecto = true;
     }
 }

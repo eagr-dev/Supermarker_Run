@@ -9,12 +9,17 @@ public class Manos_Rapidas : Interfaz_PowerUp
     public override void Efecto()
     {
         RP = FindFirstObjectByType<Repartir_power>();
-        RP.Set_Enum(Repartir_power.NULLENUM);
+        RP.Set_Enum(Repartir_power.Power_Up.NINGUNO);
     }
 
     public override T Get_Efecto<T>()
     {
         return (T)(object)porcentaje_velocidad_dejar_objetos;
+    }
+
+    public override void ReiniciarClase()
+    {
+        return;
     }
 
     public override void Set_Descripcion_Nombre()

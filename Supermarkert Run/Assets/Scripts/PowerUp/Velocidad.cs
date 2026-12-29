@@ -9,7 +9,7 @@ public class Velocidad : Interfaz_PowerUp
     public override void Efecto()
     {
         RP = FindFirstObjectByType<Repartir_power>();
-        RP.Set_Enum(Repartir_power.NULLENUM);
+        RP.Set_Enum(Repartir_power.Power_Up.NINGUNO);
     }
 
     public override void Set_Descripcion_Nombre()
@@ -39,5 +39,10 @@ public class Velocidad : Interfaz_PowerUp
                 descripcion = "Obtenha 20% mais velocidade.";
                 break;
         }
+    }
+
+    public override void ReiniciarClase()
+    {
+        return;
     }
 }

@@ -12,13 +12,18 @@ public class Anti_Derrapante : Interfaz_PowerUp
             return;
         }
         RP = FindFirstObjectByType<Repartir_power>();
-        RP.Set_Enum(Repartir_power.NULLENUM);
+        RP.Set_Enum(Repartir_power.Power_Up.NINGUNO);
     }
 
     public override T Get_Efecto<T>()
     {
         return (T)(object)new System.Tuple<bool, bool, int>(conteo > 0, conteo - 1 > 0, 
             conteo - 1);
+    }
+
+    public override void ReiniciarClase()
+    {
+        conteo = 4;
     }
 
     public override void Set_Descripcion_Nombre()

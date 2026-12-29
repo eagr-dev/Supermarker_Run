@@ -4,6 +4,10 @@ using UnityEngine;
 
 public abstract class Interfaz_PowerUp : MonoBehaviour
 {
+    public string descripcion;
+    public string nombre;
+    public Material sprite;
+    public Repartir_power RP;
     //Hacer lo necesario consigo mismo y cambiar el power a nulo
     public abstract void  Efecto();
 
@@ -26,10 +30,7 @@ public abstract class Interfaz_PowerUp : MonoBehaviour
         }
     }
 
-    public string descripcion;
-    public string nombre;
-    public Material sprite;
-    public Repartir_power RP;
+    public abstract void ReiniciarClase();
 
     protected abstract void SetTextIdioma();
 }

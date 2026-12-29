@@ -42,6 +42,9 @@ public class Repartir_power : MonoBehaviour
                 break;
         }
 
+        if(clase != null)
+            clase.ReiniciarClase();
+        
         return clase;
     }
 
@@ -58,5 +61,4 @@ public class Repartir_power : MonoBehaviour
 
     public Power_Up Get_Power_Up() => PU;
 
-    public static int NULLENUM = 5;
 }

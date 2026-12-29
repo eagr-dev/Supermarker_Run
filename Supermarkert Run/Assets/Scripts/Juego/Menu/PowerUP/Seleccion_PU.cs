@@ -24,6 +24,9 @@ public class Seleccion_PU : MonoBehaviour
     private void Start()
     {
         RP = FindFirstObjectByType<Repartir_power>();
+        RP.Set_Enum(Repartir_power.Power_Up.NINGUNO);//Evitamos que se pase el power up 
+        //de una partida a otra
+
         Interfaz_PowerUp primerPU = null;
         foreach (Transform obj in objetos)
         {

@@ -61,8 +61,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _AdditionalLightsStrength: 1
+    - _AmbientInfluence: 0
+    - _BakedCelSteps: 0
+    - _BakedLightsStrength: 1
     - _BumpScale: 1
     - _Cutoff: 0.5
+    - _DebugBaked: 0
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _GlossMapScale: 1
@@ -71,7 +76,7 @@ Material:
     - _Metallic: 0
     - _Mode: 0
     - _OcclusionStrength: 1
-    - _OutlineWidth: 0.1
+    - _OutlineWidth: 0.036
     - _Parallax: 0.02
     - _RimAmount: 0.7
     - _RimThreshold: 0.1
@@ -81,6 +86,7 @@ Material:
     - _SpecularHighlights: 1
     - _SpecularStrength: 0.5
     - _SrcBlend: 1
+    - _StencilRef: 0
     - _UVSec: 0
     - _Visibility: 1
     - _ZWrite: 1
