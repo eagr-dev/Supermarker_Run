@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4149780750749179770}
   - component: {fileID: 5314564534421929710}
   - component: {fileID: 6672793876833970810}
+  - component: {fileID: 218521199433556049}
   - component: {fileID: 4926900700097563307}
   m_Layer: 0
   m_Name: Power
@@ -79,6 +80,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41b9a30780b90f343877d13fe84e227f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  descripcion: 
+  nombre: 
+  sprite: {fileID: 0}
+  RP: {fileID: 0}
+--- !u!114 &218521199433556049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5017323895217694619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d341d2849bcdf8d4ba6015477020d27d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Anti_Derrapante
   descripcion: 
   nombre: 
   sprite: {fileID: 0}

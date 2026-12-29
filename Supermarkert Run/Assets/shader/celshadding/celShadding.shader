@@ -32,6 +32,9 @@
 
         [Header(Debug)]
         [Toggle] _DebugBaked("DEBUG: ver solo luz horneada (cian = sin lightmap)", Float) = 0
+
+        [Header(Ver atravez de objeto)]
+        _StencilRef ("Stencil Ref", Int) = 0
     }
 
     SubShader
@@ -41,6 +44,13 @@
             "RenderType" = "Opaque"
             "RenderPipeline" = "UniversalPipeline"
             "Queue" = "Geometry"
+        }
+
+        Stencil
+        {
+            Ref [_StencilRef]
+            Comp Always
+            Pass Replace
         }
 
         // ============================================

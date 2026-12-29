@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Repartir_power : MonoBehaviour
 {
-    public enum Power_Up { VELOCIDAD, PROTECCION, MANOS_RAPIDAS, NINGUNO};
+    public enum Power_Up { VELOCIDAD, PROTECCION, MANOS_RAPIDAS, ANTI_DERRAPANTE, NINGUNO};
     [SerializeField]Power_Up PU;
     private Interfaz_PowerUp clase;
     static Repartir_power RP;
@@ -37,6 +37,9 @@ public class Repartir_power : MonoBehaviour
             case Power_Up.MANOS_RAPIDAS:
                 clase = GetComponent<Manos_Rapidas>();
                 break;
+            case Power_Up.ANTI_DERRAPANTE:
+                clase = GetComponent<Anti_Derrapante>();
+                break;
         }
 
         return clase;
@@ -55,5 +58,5 @@ public class Repartir_power : MonoBehaviour
 
     public Power_Up Get_Power_Up() => PU;
 
-    public static int NULLENUM = 4;
+    public static int NULLENUM = 5;
 }

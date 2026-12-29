@@ -35,9 +35,14 @@ public class Animacion_NPC : MonoBehaviour
 
     public void Caminar(float tiempo_animacion, Transform objetivo)
     {
+        if (Vector3.Magnitude(transform.position - objetivo.position) < 3) return;
+
         DestinoActual = objetivo;
         if (corutinaCaminar != null)
+        {
             StopCoroutine(corutinaCaminar);
+            transform.rotation = Quaternion.Euler(0, 180, 0);
+        }
         GPS.destination = objetivo.position;
         es_estatico = false;
         corutinaCaminar = StartCoroutine(Animacion_Caminar(tiempo_animacion));

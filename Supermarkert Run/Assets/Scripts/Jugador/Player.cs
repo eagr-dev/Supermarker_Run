@@ -71,6 +71,9 @@ public class Player : MonoBehaviour
 
     [Header("Efecto Visual Proteccion")]
     [SerializeField] GameObject proteccion_visual;
+    [SerializeField] Slider desgaste_resbalon;
+    private Coroutine _animDesgasteCoroutine;
+    private bool _ocultarAlTerminar;
 
     private void OnEnable()
     {
@@ -149,7 +152,7 @@ public class Player : MonoBehaviour
     }
     private void Condicionales()
     {
-        if (resbalon)
+        if (resbalon && PU != Repartir_power.Power_Up.ANTI_DERRAPANTE)
         {
             float vueltas = 3 * 360;
             transform.Rotate(0, vueltas * Time.deltaTime, 0);
@@ -188,6 +191,13 @@ public class Player : MonoBehaviour
             case Repartir_power.Power_Up.MANOS_RAPIDAS:
                 tiempoEliminar = Efecto.Get_Efecto<float>();
                 Eliminar_Tiempo_Dejar_Objetos();
+                break;
+            case Repartir_power.Power_Up.ANTI_DERRAPANTE:
+                proteccion_visual.SetActive(true);
+                desgaste_resbalon.gameObject.SetActive(true);
+                Tuple<bool, bool, int> efectos = Efecto.Get_Efecto<Tuple<bool, bool, int>>();
+                desgaste_resbalon.maxValue = efectos.Item3;
+                desgaste_resbalon.value = efectos.Item3;
                 break;
             case Repartir_power.Power_Up.NINGUNO: break;
         }
@@ -231,6 +241,99 @@ public class Player : MonoBehaviour
         PU = Repartir_power.Power_Up.NINGUNO;
         Debug.Log($"Se protegio la caida de objetos");
         
+    }
+
+    private void ConsumirAgarre()
+    {
+        if (!resbalon) return;
+        if (Efecto == null) return;
+        if (RP.Get_Power_Up() != Repartir_power.Power_Up.ANTI_DERRAPANTE) return;
+
+        Efecto.Efecto();
+        Tuple<bool, bool, int> efectos = Efecto.Get_Efecto<Tuple<bool, bool, int>>();
+
+        bool sigueActivo = efectos.Item2;
+        int cargasRestantes = efectos.Item3;
+
+        proteccion_visual.SetActive(sigueActivo);
+
+        // Si ya hay una animación viva, no la cortes: solo actualiza si debe apagarse al llegar a 0.
+        // Si quieres que el nuevo consumo tome el relevo desde el valor actual del slider, usa la rama de abajo.
+        if (_animDesgasteCoroutine != null)
+        {
+            _ocultarAlTerminar = !sigueActivo && cargasRestantes == 0;
+            desgaste_resbalon.gameObject.SetActive(true);
+        }
+        else
+        {
+            int valorAnterior = cargasRestantes + 1;
+            bool debeAnimarHastaCero = !sigueActivo && cargasRestantes == 0;
+
+            desgaste_resbalon.gameObject.SetActive(sigueActivo || debeAnimarHastaCero);
+            _ocultarAlTerminar = debeAnimarHastaCero;
+
+            if (sigueActivo || debeAnimarHastaCero)
+            {
+                _animDesgasteCoroutine = StartCoroutine(
+                    AnimationValueDesgasteResbalon(valorAnterior, cargasRestantes, 0.35f)
+                );
+            }
+            else
+            {
+                desgaste_resbalon.value = cargasRestantes;
+            }
+        }
+
+        if (efectos.Item1)
+        {
+            return;
+        }
+
+        RP.Set_Enum(Repartir_power.Power_Up.NINGUNO);
+        Efecto = null;
+        PU = Repartir_power.Power_Up.NINGUNO;
+    }
+
+    private IEnumerator AnimationValueDesgasteResbalon(int valor_anterior, int nuevo_valor, float duracion)
+    {
+        desgaste_resbalon.gameObject.SetActive(true);
+
+        float inicio = valor_anterior;
+        float fin = nuevo_valor;
+
+        if (duracion <= 0f)
+        {
+            desgaste_resbalon.value = fin;
+            FinalizarAnimacionDesgaste();
+            yield break;
+        }
+
+        float elapsed = 0f;
+        desgaste_resbalon.value = inicio;
+
+        while (elapsed < duracion)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duracion);
+            float easedT = 1f - Mathf.Pow(1f - t, 3f);
+
+            desgaste_resbalon.value = Mathf.Lerp(inicio, fin, easedT);
+            yield return null;
+        }
+
+        desgaste_resbalon.value = fin;
+        FinalizarAnimacionDesgaste();
+    }
+
+    private void FinalizarAnimacionDesgaste()
+    {
+        _animDesgasteCoroutine = null;
+
+        if (_ocultarAlTerminar || Mathf.Approximately(desgaste_resbalon.value, 0f))
+        {
+            desgaste_resbalon.gameObject.SetActive(false);
+            _ocultarAlTerminar = false;
+        }
     }
 
     //Movimiento
@@ -494,6 +597,13 @@ public class Player : MonoBehaviour
         }
         else if (other.CompareTag("Mojado") && !resbalon)
         {
+            resbalon = true;    
+            ConsumirAgarre();
+            if (PU == Repartir_power.Power_Up.ANTI_DERRAPANTE)
+            {
+                resbalon = false;
+                return;
+            }
             Exclamacion.Play();
             Particula_Detener();
             Vector3 velocidadHorizontal = new(rigid.linearVelocity.x, rigid.linearVelocity.y, rigid.linearVelocity.z);

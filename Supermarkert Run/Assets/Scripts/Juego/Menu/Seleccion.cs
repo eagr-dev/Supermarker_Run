@@ -57,16 +57,15 @@ public class Seleccion : MonoBehaviour
         BuildStructs.SelCarro.RegresarUIASuEstadoActual();
 
         //if((Animacion_Npc.transform.position - Posicion_Original.position).magnitude >= 3)
-        if (Animacion_Npc.DestinoActual != Posicion_Original)
-        {
+        if (Animacion_Npc.DestinoActual != Posicion_Original && !estaAjustes)
             Animacion_Npc.Caminar(Tiempo_Animacion, Posicion_Original);
-            if(!Carritos_Canvas.activeInHierarchy)
-                foreach (var i in animacion_carrito)
-                {
-                    if (i.gameObject.activeInHierarchy && !estaAjustes)
-                        i.Iniciar_Animacion(true);
-                }
-        }
+
+        if (!Carritos_Canvas.activeInHierarchy)
+            foreach (var i in animacion_carrito)
+            {
+                if (i.gameObject.activeInHierarchy && !estaAjustes)
+                    i.Iniciar_Animacion(true);
+            }
 
         PowerUp_Canvas.SetActive(false);
         Mapas_Canvas.SetActive(false);

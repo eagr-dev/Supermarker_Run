@@ -63,8 +63,11 @@ Material:
     m_Floats:
     - _AdditionalLightsStrength: 2
     - _AmbientInfluence: 0
+    - _BakedCelSteps: 0
+    - _BakedLightsStrength: 1
     - _BumpScale: 1
     - _Cutoff: 0.5
+    - _DebugBaked: 0
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _GlossMapScale: 1
@@ -87,7 +90,7 @@ Material:
     - _Visibility: 1
     - _ZWrite: 1
     m_Colors:
-    - _Color: {r: 0.8050314, g: 0.8050314, b: 0.8050314, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
     - _RimColor: {r: 0, g: 0, b: 0, a: 1}

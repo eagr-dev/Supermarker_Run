@@ -11150,6 +11150,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6529177171549159459, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7045341008025897462, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
@@ -11162,8 +11166,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4d127b2e570e93343a67547be31bbd38, type: 2}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    - target: {fileID: 8316159869269847166, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
+      propertyPath: m_Name
+      value: CarroComprasPeq
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 6529177171549159459, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 9200855697344702058, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1812000028453296490, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
       insertIndex: -1
@@ -11190,11 +11200,6 @@ Transform:
 --- !u!1 &790040565237189670 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1328092125715530704, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
-  m_PrefabInstance: {fileID: 1772339579867107318}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &8745578316523128320 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7045341008025897462, guid: 872ce180debe30f41891621cd4510a8e, type: 3}
   m_PrefabInstance: {fileID: 1772339579867107318}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2472205942413467495
@@ -11255,6 +11260,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 483f80ea5e2ed6f4c98edf71c41cc04e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 483f80ea5e2ed6f4c98edf71c41cc04e, type: 3}
+      propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 483f80ea5e2ed6f4c98edf71c41cc04e, type: 3}
@@ -11339,6 +11348,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5111700814386049606, guid: f08f7597ad6ec6144abef092f2867f21, type: 3}
+      propertyPath: m_Name
+      value: CarroComprasGra
+      objectReference: {fileID: 0}
     - target: {fileID: 6079459036218939342, guid: f08f7597ad6ec6144abef092f2867f21, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
@@ -11351,8 +11364,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4d127b2e570e93343a67547be31bbd38, type: 2}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 1357679657571757942, guid: f08f7597ad6ec6144abef092f2867f21, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 5343668412648405074, guid: f08f7597ad6ec6144abef092f2867f21, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3223737260080547666, guid: f08f7597ad6ec6144abef092f2867f21, type: 3}
       insertIndex: -1
@@ -11379,11 +11394,6 @@ Transform:
 --- !u!1 &976882039020213950 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2879721393757003240, guid: f08f7597ad6ec6144abef092f2867f21, type: 3}
-  m_PrefabInstance: {fileID: 3060273257513536342}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &9090187747609975960 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6079459036218939342, guid: f08f7597ad6ec6144abef092f2867f21, type: 3}
   m_PrefabInstance: {fileID: 3060273257513536342}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4029119328503646575
@@ -12324,7 +12334,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 31e5e4601c394f644b274ac998aed966, type: 3}
       propertyPath: m_CastShadows
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1630794972795428178, guid: 31e5e4601c394f644b274ac998aed966, type: 3}
       propertyPath: m_Materials.Array.size
@@ -13468,9 +13478,9 @@ MonoBehaviour:
   - {fileID: 7491580706449785460}
   - {fileID: 3173776511509182690}
   Sombras_Modelos_Carrito:
-  - {fileID: 8745578316523128320}
-  - {fileID: 4302894364989007959}
-  - {fileID: 9090187747609975960}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   Sombras_Modelo_Jugador: {fileID: 2399277092293841981}
 --- !u!114 &6616163458971558470
 MonoBehaviour:
@@ -13940,8 +13950,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 4d127b2e570e93343a67547be31bbd38, type: 2}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    - target: {fileID: 8218597549371835157, guid: 945fb99a5824bcf4ca6823ca6de8cd5d, type: 3}
+      propertyPath: m_Name
+      value: CarroComprasMed
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 8614275059343569136, guid: 945fb99a5824bcf4ca6823ca6de8cd5d, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 9139699444123977985, guid: 945fb99a5824bcf4ca6823ca6de8cd5d, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1748304674352576001, guid: 945fb99a5824bcf4ca6823ca6de8cd5d, type: 3}
       insertIndex: -1
@@ -13960,11 +13976,6 @@ PrefabInstance:
       addedObject: {fileID: 4249152434196391448}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 945fb99a5824bcf4ca6823ca6de8cd5d, type: 3}
---- !u!23 &4302894364989007959 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6962751854554130077, guid: 945fb99a5824bcf4ca6823ca6de8cd5d, type: 3}
-  m_PrefabInstance: {fileID: 6563532787101929162}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &4851893703132297419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1748304674352576001, guid: 945fb99a5824bcf4ca6823ca6de8cd5d, type: 3}

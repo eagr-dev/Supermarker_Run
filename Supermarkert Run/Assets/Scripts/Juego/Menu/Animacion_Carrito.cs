@@ -6,13 +6,19 @@ public class Animacion_Carrito : MonoBehaviour
     [SerializeField] private Transform Posicion_Llegar, Posicion_Original;
     [SerializeField] private float Tiempo;
     private Coroutine corutinaCarrito;
+    bool antigua_posicion = true;
 
     public void Iniciar_Animacion(bool regreso)
     {
+
+        if (antigua_posicion == regreso) return;
+
         if (corutinaCarrito != null)
             StopCoroutine(corutinaCarrito);
+        
         Transform posicion = !regreso ? Posicion_Llegar : Posicion_Original;
         corutinaCarrito = StartCoroutine(Animacion(posicion));
+        antigua_posicion = regreso;
     }
 
     private IEnumerator Animacion(Transform llegar)

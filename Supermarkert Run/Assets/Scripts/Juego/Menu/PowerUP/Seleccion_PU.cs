@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class Seleccion_PU : MonoBehaviour
@@ -18,6 +17,9 @@ public class Seleccion_PU : MonoBehaviour
     [SerializeField]float distancia_minina = 3;
     [SerializeField]float duracionAnimacion = 0.5f;
     bool animado = false;
+    [SerializeField] GameObject auraSsj;
+    [SerializeField] AudioSource audioSsj;
+    [SerializeField] AudioSource seguirTransformado;
 
     private void Start()
     {
@@ -28,9 +30,10 @@ public class Seleccion_PU : MonoBehaviour
             posiciones_iniciales.Add(obj.localPosition);
             Interfaz_PowerUp powerUp = obj.GetComponent<Interfaz_PowerUp>();
 
-            if (primerPU is null)
+            if (primerPU == null)
                 primerPU = powerUp;
-            if(powerUp is not null)
+
+            if(powerUp != null)
                 powerUp.Set_Descripcion_Nombre();
         }
 
@@ -88,6 +91,8 @@ public class Seleccion_PU : MonoBehaviour
         Vector3 posicionFinal = nueva_posicion;
 
         float tiempoTranscurrido = 0f;
+        Nombre.gameObject.SetActive(false);
+        Descripcion.gameObject.SetActive(false);
 
         while (tiempoTranscurrido < duracionAnimacion)
         {
@@ -99,6 +104,12 @@ public class Seleccion_PU : MonoBehaviour
 
             // Interpolar posición LOCAL
             transform.localPosition = Vector3.Lerp(posicionInicial, posicionFinal, tSuave);
+            
+            if(t > 0.5f)
+            {
+                Nombre.gameObject.SetActive(true);
+                Descripcion.gameObject.SetActive(true);
+            }
 
             yield return null;
         }
@@ -106,12 +117,15 @@ public class Seleccion_PU : MonoBehaviour
         // Asegurar posición final exacta
         transform.localPosition = posicionFinal;
         animado = false;
+        Nombre.gameObject.SetActive(true);
+        Descripcion.gameObject.SetActive(true);
     }
 
     void SetText(Interfaz_PowerUp interfaz_PowerUp)
     {
         interfaz_PowerUp.Set_Descripcion_Nombre();
-        Nombre.text = interfaz_PowerUp.name;
+        Nombre.text = interfaz_PowerUp.nombre;//JAJAJA LOL ANTES LLAMABA A NAME EN VEZ DE NOMBRE
+        //UN BUG LOGICO
         Descripcion.text = interfaz_PowerUp.descripcion;
     }
 
@@ -132,8 +146,11 @@ public class Seleccion_PU : MonoBehaviour
                 ));
                 return;
             }
+
+            StartCoroutine(PlaySoundSsj());
             
             RP.Set_Enum(Mathf.Abs(valor_actual));
+            auraSsj.SetActive(true);
             Debug.Log($"Se vio con exito el anuncio y obtuvo {RP.Get_Power_Up()}");
 
             Notificacion.MostrarAlertaNativa(new NotificacionInformacionStruct(
@@ -141,7 +158,16 @@ public class Seleccion_PU : MonoBehaviour
             "Reward!", "You have successfully received your reward.",
             "Recompensa!", "Você recebeu sua recompensa com sucesso."
             ));
+
+            FindAnyObjectByType<Seleccion>().BTN_Regreso();
         }
         );
+    }
+
+    IEnumerator PlaySoundSsj()
+    {
+        audioSsj.Play();
+        yield return new WaitForSecondsRealtime(audioSsj.clip.length);
+        seguirTransformado.Play();
     }
 }

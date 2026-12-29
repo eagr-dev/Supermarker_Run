@@ -49,7 +49,7 @@ MonoBehaviour:
     nombre_ingles: Rodolfo
     nombre_espaniol: Rodolfo
     nombre_portugues: Rodolfo
-    material: {fileID: 2100000, guid: 4be813701be979f4da585673707acdb1, type: 2}
+    material: {fileID: 2100000, guid: c7bacb6950edbe443953b76d6c537511, type: 2}
     precio: 50
     mesh: {fileID: -7511558181221131132, guid: 781121818876e85419425984caca467e, type: 3}
     icon: {fileID: 21300000, guid: 1e56bf96fff083648905b9f357866b20, type: 3}
@@ -68,4 +68,12 @@ MonoBehaviour:
     material: {fileID: 2100000, guid: 1784282c3401d3548be9a2dfb8540c22, type: 2}
     precio: 50
     mesh: {fileID: -7511558181221131132, guid: 8e0531658a5664c41b447b51126c65b2, type: 3}
+    icon: {fileID: 21300000, guid: ab39232ce9493a74bbd6e0a4832029c9, type: 3}
+  - id: 7
+    nombre_ingles: Bolsa
+    nombre_espaniol: Bolsa
+    nombre_portugues: Bolsa
+    material: {fileID: 2100000, guid: d0e1f2af4aacfdf4d921f763b564b56a, type: 2}
+    precio: 0
+    mesh: {fileID: -7511558181221131132, guid: 1f8c1e9c1839ca64eabf61122cebf592, type: 3}
     icon: {fileID: 21300000, guid: ab39232ce9493a74bbd6e0a4832029c9, type: 3}

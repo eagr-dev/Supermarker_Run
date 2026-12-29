@@ -6,7 +6,7 @@ OcclusionCullingSettings:
   serializedVersion: 2
   m_OcclusionBakeSettings:
     smallestOccluder: 4
-    smallestHole: 1
+    smallestHole: 2
     backfaceThreshold: 100
   m_SceneGUID: 351f20eeed7b42e4a94b14faa87415f7
   m_OcclusionCullingData: {fileID: 36300000, guid: cf4f854a17cf0074bad1c31c910fc822, type: 2}
@@ -497,6 +497,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &359515299 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4584540731663494206, guid: 07a4c56f5b9e701468326be94edbb142, type: 3}
+  m_PrefabInstance: {fileID: 3705911046001335272}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1001 &384364081
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2422,6 +2433,10 @@ PrefabInstance:
       propertyPath: position_Reset.z
       value: 36.09
       objectReference: {fileID: 0}
+    - target: {fileID: 1214457975653736139, guid: df2fa6695d1eb0240ae8d31bf9cedeeb, type: 3}
+      propertyPath: desgaste_resbalon
+      value: 
+      objectReference: {fileID: 359515299}
     - target: {fileID: 1214457975653736139, guid: df2fa6695d1eb0240ae8d31bf9cedeeb, type: 3}
       propertyPath: speedLinesMaterial
       value: 
